@@ -11,7 +11,7 @@
 
 ReactiveLMS is a learning management system (LMS) written in TypeScript. It can run on its own, or it can plug into an existing NestJS and Angular app. It is for developers who want to add courses, tracking, and reports to their own software.
 
-**Status: pre-alpha, version 0.2.0.** You can import, launch, and track HTML5 and Sharable Content Object Reference Model (SCORM) 1.2 courses. Other formats are planned. See [ROADMAP.md](./ROADMAP.md).
+**Status: pre-alpha.** You can import, launch, and track HTML5, Sharable Content Object Reference Model (SCORM) 1.2, and Aviation Industry Computer-Based Training Committee (AICC) courses. Other formats are planned. See [ROADMAP.md](./ROADMAP.md).
 
 There are two ways to use it:
 
