@@ -31,6 +31,13 @@
   `0.4.1-next.0` as the first preview, with a `CHANGELOG.md` for each package.
   Private packages are not versioned. New `docs/RELEASING.md` explains how to
   add a changeset and cut a release. The publish workflow is not added yet.
+- A `README.md` for each of `shared`, `persistence`, `core` and `nest`, which
+  npm shows on the package page. Each says the package is a preview under the
+  `next` tag, that SCORM 1.2 and AICC are not claimed as conformant yet, how to
+  install it (with the peer dependencies), and a code example that was
+  compiled and run against the packed packages. Links point at GitHub, since
+  relative links do not work on npm. The root README no longer shows a stale
+  version number and now lists AICC.
 
 ### Planned
 
