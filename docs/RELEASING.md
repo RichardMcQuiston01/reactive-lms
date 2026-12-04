@@ -4,7 +4,7 @@
 
 | [Which Packages](#which-packages) | [Add a Changeset](#add-a-changeset) | [Prerelease Mode](#prerelease-mode) | [Cut a Release](#cut-a-release) | [Check Before You Release](#check-before-you-release) |
 
-This page explains how package versions are chosen and published. It uses [Changesets](https://github.com/changesets/changesets). Nothing has been published yet.
+This page explains how package versions are chosen and published. It uses [Changesets](https://github.com/changesets/changesets). Nothing has been published yet. Publishing is done by the **Release** workflow.
 
 ## Which Packages
 
@@ -42,9 +42,17 @@ Before 1.0.0, run `bunx changeset pre exit`. Then the next release is a normal o
 
 1. In a pull request, run `bunx changeset version`. It uses up the changeset files, raises the versions, and writes each package's `CHANGELOG.md`.
 2. Merge that pull request into `dev`, then promote `dev` to `main`.
-3. Tag the release on `main` and publish with npm provenance.
+3. In GitHub, open Actions, pick **Release**, and run it on `main`. Leave **Dry run** on the first time. It runs all checks and lists what would be published. Run it again with **Dry run** off to publish.
 
-The publish step is not set up yet. It needs a release workflow and an npm token, which only the project owner can add.
+The workflow publishes with `changeset publish` under the `next` tag, adds npm provenance, and pushes a tag for each package version. It refuses to run on any branch but `main`.
+
+### One-Time Setup
+
+Only the project owner can do these steps:
+
+1. Create an npm automation token that can publish to the `@richardmcquiston01` scope.
+2. In the repository settings, create an environment named `npm`. Add yourself as a required reviewer if you want an approval step.
+3. Add the token to that environment as a secret named `NPM_TOKEN`.
 
 [Back to Top](#releasing)
 
