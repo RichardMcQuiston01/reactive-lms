@@ -8,6 +8,10 @@
 
 ### Added
 
+- A manual `Release` workflow that checks the four npm packages, then
+  publishes them from `main` under the `next` tag with npm provenance. It
+  defaults to a dry run and needs an `NPM_TOKEN` secret in the `npm`
+  environment.
 - Build and pack setup for `shared`, `persistence`, `core` and `nest`, the
   libraries planned for the first npm preview (D4). Each is bundled with
   `tsup` into one ES module plus type declarations that load in plain Node;
