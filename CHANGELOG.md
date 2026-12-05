@@ -6,6 +6,43 @@
 
 ## Unreleased
 
+### Added
+
+- A manual `Release` workflow that checks the four npm packages, then
+  publishes them from `main` under the `next` tag with npm provenance. It
+  defaults to a dry run and needs an `NPM_TOKEN` secret in the `npm`
+  environment.
+- Build and pack setup for `shared`, `persistence`, `core` and `nest`, the
+  libraries planned for the first npm preview (D4). Each is bundled with
+  `tsup` into one ES module plus type declarations that load in plain Node;
+  the old `dist` output had extensionless imports that Node cannot resolve,
+  and `exports` pointed at `.ts` source. Decorator metadata, which TypeORM and
+  Nest read at run time, is kept. Packing points `exports` at `dist`, pins
+  `workspace:*` ranges to the real version, and restores `package.json`
+  afterwards, so the workspace still runs from source with no build step.
+  `typeorm`, `reflect-metadata` and, for `nest`, NestJS and `rxjs` are now peer
+  dependencies so a host and the library share one copy; `pg` is an optional
+  peer. The four packages are no longer `private`, and publish with the `next`
+  tag. Nothing is published yet.
+- `bun run build` and `bun run verify:packages`. The second packs the four
+  libraries, installs the tarballs into an empty project, loads them under
+  plain Node, checks that decorator metadata survived, and (with
+  `RLMS_TEST_DATABASE_URL`) boots the Nest module against Postgres. CI runs it.
+- Changesets for versioning and release notes (D4). `.changeset` holds the
+  config and the first changeset, and the repository is in prerelease mode
+  with the tag `next`. `shared`, `persistence`, `core` and `nest` start from
+  version `0.4.0` (never published), so `changeset version` gives
+  `0.4.1-next.0` as the first preview, with a `CHANGELOG.md` for each package.
+  Private packages are not versioned. New `docs/RELEASING.md` explains how to
+  add a changeset and cut a release. The publish workflow is not added yet.
+- A `README.md` for each of `shared`, `persistence`, `core` and `nest`, which
+  npm shows on the package page. Each says the package is a preview under the
+  `next` tag, that SCORM 1.2 and AICC are not claimed as conformant yet, how to
+  install it (with the peer dependencies), and a code example that was
+  compiled and run against the packed packages. Links point at GitHub, since
+  relative links do not work on npm. The root README no longer shows a stale
+  version number and now lists AICC.
+
 ### Planned
 
 - AICC (HACP) support added to the roadmap as 0.4.1 (D16), replacing the earlier

@@ -180,6 +180,13 @@ that has been exited refuses further requests with an AICC error.
   from the same sources. Agreement between the two proves consistency, not
   correctness. Before the format is claimed (see Principles), check the
   details against the CMI001 text or a real AICC package from another tool.
+  **Partly checked (2026-11):** `lms-package-maker`'s AICC packages import and
+  run on SCORM Cloud, a third-party LMS: view-all completion, quiz `passed`
+  (100%) and `failed` (40%, pass mark 80%), resume, and the exit. That shows
+  one independent LMS accepts the exit flags, `Score` order, `version` 3.5 and
+  `.au` layout the exporter uses and this LMS serves. It tested the exporter
+  against another LMS, not this LMS against another tool's package, so the
+  CMI001 text is still unread and the format claim still waits.
 - **HACP choices** (also unchecked against CMI001): the launch gives the
   content `AICC_SID`, which is the attempt's session id, and `AICC_URL`, the
   absolute address `<API root>/aicc/hacp` (the content needs an absolute
@@ -559,11 +566,39 @@ Recommendations are defaults, not agreements. Each blocks the milestone shown.
   | `admin` | `@richardmcquiston01/reactive-lms-admin` |
 
   `standalone-api` and `standalone-web` are apps and stay private. Names for
-  the six libraries were unused on npm when checked. Proposed, not yet
-  confirmed: workspace path references through 0.2.0, `next`-tagged
-  prereleases from 0.3.0, and 1.0.0 as the first `latest`, with independent
-  per-package versioning (for example Changesets) and releases tagged from
-  `main`.
+  the six libraries were unused on npm when checked.
+
+  Confirmed 2026-11-18:
+
+  - **First preview scope:** `shared`, `persistence`, `core` and `nest`. The
+    Angular packages (`player`, `admin`) wait for their own packaging work
+    (ng-packagr), so they stay `private` until then.
+  - **Dist-tags:** every pre-1.0 release is published with `--tag next`, never
+    as `latest`. npm gives a package's first publish the `latest` tag unless
+    told otherwise, so the publish script always passes the tag. 1.0.0 is the
+    first `latest`.
+  - **First version:** `0.4.1-next.0`, which is where the code is (SCORM 1.2
+    and AICC). Versions before that stay as workspace references and were
+    never published.
+  - **Versioning:** independent per-package versions, managed with
+    Changesets in prerelease mode, with a release PR and a changelog for each
+    package.
+  - **Tags:** releases are tagged from `main`, and the publish workflow runs
+    from the tag with npm provenance.
+  - **Build:** each library is bundled with `tsup` into ESM plus type
+    declarations that load in plain Node, with `exports`, `files` and
+    `publishConfig` set. The current source-only `exports` and the
+    extensionless imports in `dist/` do not load under Node ESM.
+  - **Claims:** the README of each preview package says that SCORM 1.2 and
+    AICC are not claimed as conformant until the ADL Test Suite run and an
+    independent AICC package pass. Nothing is published as `latest` before
+    that.
+  - **Order of work:** build setup, then package READMEs and metadata, then
+    the release workflow, then the first publish. The first publish needs an
+    npm token that only the project owner can add.
+  - **Status (2026-11-20):** build setup and Changesets are done (the four
+    packages start from `0.4.0`, so the first preview is `0.4.1-next.0`). The
+    package READMEs, the release workflow, and the first publish remain.
 - **D5 — Learning paths** (decided 2026-10-20). Build option B in 0.3.0,
   then option C in 1.2.0.
   - **B (0.3.0):** `parent_module_id` tree plus a versioned, all/any

@@ -1,0 +1,58 @@
+name: Release
+
+# Manual on purpose: a person decides when a version goes to npm.
+# Run it from `main` after the "Version Packages" pull request is promoted.
+on:
+  workflow_dispatch:
+    inputs:
+      dryRun:
+        description: 'Check everything but do not publish'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    # Add required reviewers to this environment for a manual approval gate.
+    environment: npm
+    permissions:
+      contents: write # push the version tags
+      id-token: write # npm provenance
+    steps:
+      - name: Require main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Releases run from main only. This run used ${{ github.ref }}."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun test
+      - run: bun run verify:packages
+      - name: Show what would be published
+        run: bunx changeset publish-plan
+      - name: Publish
+        if: ${{ !inputs.dryRun }}
+        run: bunx changeset publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+      - name: Push version tags
+        if: ${{ !inputs.dryRun }}
+        run: git push origin --tags
