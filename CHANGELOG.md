@@ -8,6 +8,9 @@
 
 ### Added
 
+- The `Release` workflow now checks that each package is on the npm registry
+  after publishing, and tags each version itself (`scripts/release-packages.ts`).
+  The first run reported success but pushed no tags.
 - A manual `Release` workflow that checks the four npm packages, then
   publishes them from `main` under the `next` tag with npm provenance. It
   defaults to a dry run and needs an `NPM_TOKEN` secret in the `npm`

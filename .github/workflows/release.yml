@@ -53,6 +53,9 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
-      - name: Push version tags
+      - name: Check the packages are on npm
         if: ${{ !inputs.dryRun }}
-        run: git push origin --tags
+        run: bun scripts/release-packages.ts verify
+      - name: Tag the release
+        if: ${{ !inputs.dryRun }}
+        run: bun scripts/release-packages.ts tag

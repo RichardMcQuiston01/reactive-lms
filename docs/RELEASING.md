@@ -44,7 +44,9 @@ Before 1.0.0, run `bunx changeset pre exit`. Then the next release is a normal o
 2. Merge that pull request into `dev`, then promote `dev` to `main`.
 3. In GitHub, open Actions, pick **Release**, and run it on `main`. Leave **Dry run** on the first time. It runs all checks and lists what would be published. Run it again with **Dry run** off to publish.
 
-The workflow publishes with `changeset publish` under the `next` tag, adds npm provenance, and pushes a tag for each package version. It refuses to run on any branch but `main`.
+The workflow publishes with `changeset publish` under the `next` tag and adds npm provenance. It then checks that each version is on the npm registry, retrying for about three minutes while the registry catches up, and fails if one is missing. Last, it pushes a tag named `<package>@<version>` for each package. Tags that exist are skipped, so running the workflow again on `main` tags a release that was published without tags. It refuses to run on any branch but `main`.
+
+npm gives a new package the `latest` tag on its first publish, even with `--tag next`. After the first release, remove it with `npm dist-tag rm <package> latest` for each package.
 
 ### One-Time Setup
 
