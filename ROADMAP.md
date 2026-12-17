@@ -590,9 +590,11 @@ Recommendations are defaults, not agreements. Each blocks the milestone shown.
     `publishConfig` set. The current source-only `exports` and the
     extensionless imports in `dist/` do not load under Node ESM.
   - **Claims:** the README of each preview package says that SCORM 1.2 and
-    AICC are not claimed as conformant until the ADL Test Suite run and an
-    independent AICC package pass. Nothing is published as `latest` before
-    that.
+    AICC are not claimed as conformant. The ADL Test Suite cannot run on a
+    current system, so the independent check is third-party test content
+    (for example the SCORM Cloud sample courses) played in ReactiveLMS, plus
+    an AICC package from an independent tool. Nothing is published as
+    `latest` before that.
   - **Order of work:** build setup, then package READMEs and metadata, then
     the release workflow, then the first publish. The first publish needs an
     npm token that only the project owner can add.
