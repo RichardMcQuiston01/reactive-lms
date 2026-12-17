@@ -9,7 +9,7 @@ describe('release-packages', () => {
     );
   });
 
-  test('readReleasePackages lists the four libraries with versions', () => {
+  test('readReleasePackages lists the six libraries with versions', () => {
     const packages = readReleasePackages(
       path.resolve(import.meta.dirname, '..'),
     );
@@ -18,6 +18,8 @@ describe('release-packages', () => {
       '@richardmcquiston01/reactive-lms-persistence',
       '@richardmcquiston01/reactive-lms-core',
       '@richardmcquiston01/reactive-lms-nest',
+      '@richardmcquiston01/reactive-lms-player',
+      '@richardmcquiston01/reactive-lms-admin',
     ]);
     for (const releasePackage of packages) {
       expect(releasePackage.version).toMatch(/^\d+\.\d+\.\d+/);

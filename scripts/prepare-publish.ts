@@ -80,6 +80,48 @@ export function publishExports(exportsField: unknown): JsonObject {
 }
 
 /**
+ * Builds the packed manifest fields for an `ng-packagr` library from the
+ * manifest `ng-packagr` wrote into `dist`.
+ *
+ * `ng-packagr` bundles to `dist/fesm2022` and writes a manifest whose paths
+ * are relative to `dist`. The packed package keeps its own manifest at the
+ * package root, so the paths gain a `./dist/` prefix. The `import` condition
+ * `ng-packagr` copies from the workspace manifest points at source and is
+ * dropped.
+ *
+ * @param builtManifest - The parsed `dist/package.json`
+ * @returns `exports`, `module`, `typings`, `sideEffects` and the `tslib`
+ *   dependency to merge into the packed manifest
+ * @throws Error when the built manifest has no usable `.` export
+ */
+export function angularPublishFields(builtManifest: JsonObject): JsonObject {
+  const exportsField = builtManifest['exports'] as
+    Record<string, JsonObject> | undefined;
+  const root = exportsField?.['.'];
+  const types = root?.['types'];
+  const code = root?.['default'];
+  if (typeof types !== 'string' || typeof code !== 'string') {
+    throw new Error(
+      'dist/package.json has no "." export with "types" and "default"; run the build first.',
+    );
+  }
+  const prefix = (relative: string): string =>
+    `./dist/${relative.replace(/^\.\//, '')}`;
+  return {
+    exports: {
+      '.': { types: prefix(types), default: prefix(code) },
+      './package.json': { default: './package.json' },
+    },
+    module: prefix(code),
+    typings: prefix(types),
+    sideEffects: builtManifest['sideEffects'] ?? false,
+    tslib: (
+      builtManifest['dependencies'] as Record<string, string> | undefined
+    )?.['tslib'],
+  };
+}
+
+/**
  * Finds every workspace package's version, by name.
  *
  * @param packagesDirectory - The `packages` folder
@@ -148,7 +190,19 @@ function prepack(packageDirectory: string): void {
   }
   const original = readFileSync(manifestPath, 'utf8');
   const manifest = JSON.parse(original) as JsonObject;
-  manifest['exports'] = publishExports(manifest['exports']);
+  if (existsSync(path.join(packageDirectory, 'ng-package.json'))) {
+    const builtManifest = JSON.parse(
+      readFileSync(path.join(packageDirectory, 'dist', MANIFEST_FILE), 'utf8'),
+    ) as JsonObject;
+    const { tslib, ...fields } = angularPublishFields(builtManifest);
+    Object.assign(manifest, fields);
+    manifest['dependencies'] = {
+      ...(manifest['dependencies'] as Record<string, string> | undefined),
+      ...(typeof tslib === 'string' ? { tslib } : {}),
+    };
+  } else {
+    manifest['exports'] = publishExports(manifest['exports']);
+  }
   pinWorkspaceDependencies(
     manifest,
     workspaceVersions(path.resolve(packageDirectory, '..')),
