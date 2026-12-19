@@ -1,6 +1,6 @@
 {
   "name": "@richardmcquiston01/reactive-lms-admin",
-  "version": "0.4.0",
+  "version": "0.4.1-next.0",
   "description": "Angular admin screens for ReactiveLMS: courses, enrolments, progress and answers, with extension points for a host app.",
   "keywords": [
     "lms",
