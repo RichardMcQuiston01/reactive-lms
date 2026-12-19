@@ -13,7 +13,7 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@angular/core": "^18.2.13",
+    "@angular/core": "^20.3.0",
     "@richardmcquiston01/reactive-lms-admin": "workspace:*",
     "@richardmcquiston01/reactive-lms-player": "workspace:*",
     "@richardmcquiston01/reactive-lms-shared": "workspace:*"

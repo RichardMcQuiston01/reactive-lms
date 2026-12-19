@@ -1,26 +1,58 @@
 {
   "name": "@richardmcquiston01/reactive-lms-player",
-  "version": "0.2.0",
-  "private": true,
+  "version": "0.4.1-next.0",
+  "description": "Angular standalone player for ReactiveLMS: launches HTML5 and SCORM 1.2 content and reports progress.",
+  "keywords": [
+    "lms",
+    "angular",
+    "scorm",
+    "player"
+  ],
+  "license": "MIT",
+  "author": "Richard McQuiston",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RichardMcQuiston01/reactive-lms.git",
+    "directory": "packages/player"
+  },
+  "homepage": "https://github.com/RichardMcQuiston01/reactive-lms#readme",
+  "bugs": {
+    "url": "https://github.com/RichardMcQuiston01/reactive-lms/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "exports": {
     ".": {
-      "types": "./src/index.ts",
       "import": "./src/index.ts"
     }
   },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "next",
+    "provenance": true
+  },
   "scripts": {
-    "typecheck": "tsc -b"
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json",
+    "typecheck": "tsc -b",
+    "prepack": "bun run build && bun ../../scripts/prepare-publish.ts prepack",
+    "postpack": "bun ../../scripts/prepare-publish.ts postpack"
   },
   "dependencies": {
-    "@angular/common": "^18.2.13",
-    "@angular/core": "^18.2.13",
-    "@richardmcquiston01/reactive-lms-shared": "workspace:*",
+    "@richardmcquiston01/reactive-lms-shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/core": "^20.3.0",
     "rxjs": "^7.8.2"
   },
   "peerDependencies": {
-    "@angular/common": "^18.0.0 || ^19.0.0 || ^20.0.0",
-    "@angular/core": "^18.0.0 || ^19.0.0 || ^20.0.0",
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0",
     "rxjs": "^7.8.0"
   }
 }

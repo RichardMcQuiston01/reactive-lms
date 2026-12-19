@@ -1,6 +1,9 @@
 // Runs inside an empty project that installed the packed ReactiveLMS packages,
 // under plain Node. It is plain JavaScript because it must not need Bun,
 // TypeScript, or the workspace.
+// Angular libraries ship partially compiled components; the compiler links
+// them just in time, so it must load before they do.
+import '@angular/compiler';
 import 'reflect-metadata';
 import { Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -9,9 +12,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { getMetadataArgsStorage } from 'typeorm';
 
-const PACKAGES = ['shared', 'persistence', 'core', 'nest'].map(
-  (name) => `@richardmcquiston01/reactive-lms-${name}`,
-);
+const PACKAGES = [
+  'shared',
+  'persistence',
+  'core',
+  'nest',
+  'player',
+  'admin',
+].map((name) => `@richardmcquiston01/reactive-lms-${name}`);
 
 const failures = [];
 
@@ -21,6 +29,11 @@ for (const name of PACKAGES) {
     failures.push(`${name} loaded but exports nothing.`);
   }
   console.log(`${name}: ${exported.length} exports`);
+}
+
+const { RlmsPlayerComponent } = await import(PACKAGES[4]);
+if (RlmsPlayerComponent.ɵcmp === undefined) {
+  failures.push('RlmsPlayerComponent has no compiled component definition.');
 }
 
 const columns = getMetadataArgsStorage().columns;

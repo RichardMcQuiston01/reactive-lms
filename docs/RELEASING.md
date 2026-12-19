@@ -8,7 +8,7 @@ This page explains how package versions are chosen and published. It uses [Chang
 
 ## Which Packages
 
-Four packages are released: `shared`, `persistence`, `core`, and `nest`. Each has its own version and its own `CHANGELOG.md`. The other packages are private and are never versioned or published.
+Six packages are released: `shared`, `persistence`, `core`, `nest`, `player`, and `admin`. Each has its own version and its own `CHANGELOG.md`. The two demo apps are private and are never versioned or published.
 
 The root `CHANGELOG.md` is separate. It tells the story of the whole project and is written by hand.
 
@@ -60,7 +60,7 @@ Only the project owner can do these steps:
 
 ## Check Before You Release
 
-- Run `bun run verify:packages`. It packs the four packages, installs them into an empty project, and loads them with plain Node.
+- Run `bun run verify:packages`. It packs the six packages, installs them into an empty project, and loads them with plain Node.
 - Run `bunx changeset publish-plan`. It lists which packages would be published, at which version, and under which tag.
 - Run `bunx changeset status --since=origin/main`. It lists the packages that will change and by how much.
 

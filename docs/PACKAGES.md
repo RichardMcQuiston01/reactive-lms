@@ -25,7 +25,7 @@ Use [Bun](https://bun.sh) to install and to run scripts. Do not use npm for eith
 | `packages/standalone-api` | `@richardmcquiston01/reactive-lms-standalone-api` | A ready-to-run Nest app with a data folder, a demo learner, and `/health`. |
 | `packages/standalone-web` | `@richardmcquiston01/reactive-lms-standalone-web` | A thin demo entry that re-exports the Angular player. |
 
-`shared`, `persistence`, `core`, and `nest` are set up for the npm registry. The other four stay private. Nothing is published yet. See [Build and Pack](#build-and-pack).
+`shared`, `persistence`, `core`, `nest`, `player`, and `admin` are set up for the npm registry. The two demo apps stay private. Nothing is published yet. See [Build and Pack](#build-and-pack).
 
 [Back to Top](#packages)
 
@@ -33,9 +33,9 @@ Use [Bun](https://bun.sh) to install and to run scripts. Do not use npm for eith
 
 Day to day, you do not need a build. Bun, `tsc`, and the Angular builds read the TypeScript source of each package directly.
 
-To build the four libraries, run `bun run build`. It bundles each one with [tsup](https://tsup.egoist.dev) into a `dist` folder, as a standard JavaScript module with type declarations.
+To build the libraries, run `bun run build`. It bundles `shared`, `persistence`, `core`, and `nest` with [tsup](https://tsup.egoist.dev), and `player` and `admin` with [ng-packagr](https://github.com/ng-packagr/ng-packagr), into a `dist` folder each. Each bundle is a standard JavaScript module with type declarations. The Angular libraries are compiled in partial mode, so the host app's Angular build finishes them. They need Angular 20 or newer.
 
-To check that the packages work for someone else, run `bun run verify:packages`. It packs the four libraries, installs the tarballs into an empty project, and loads them with plain Node. If `RLMS_TEST_DATABASE_URL` is set, it also starts the Nest module against Postgres and calls `/lms/packages`. Continuous integration (CI) runs it on every pull request.
+To check that the packages work for someone else, run `bun run verify:packages`. It packs the six libraries, installs the tarballs into an empty project, and loads them with plain Node. If `RLMS_TEST_DATABASE_URL` is set, it also starts the Nest module against Postgres and calls `/lms/packages`. Continuous integration (CI) runs it on every pull request.
 
 A few things to know:
 

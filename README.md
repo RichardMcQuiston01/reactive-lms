@@ -107,7 +107,7 @@ Planned:
 ## Tech Stack
 
 - TypeScript, NestJS, and TypeORM, with Postgres first.
-- Angular 18 or later, and RxJS.
+- Angular 20 or later, and RxJS.
 - Bun workspaces.
 
 TailwindCSS is planned for the demo UI. See [TECHNOLOGY.md](./docs/TECHNOLOGY.md).
