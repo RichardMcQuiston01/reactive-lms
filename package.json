@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "typecheck": "tsc -b packages/shared packages/persistence packages/core packages/nest packages/player packages/admin packages/standalone-api packages/standalone-web",
-    "build": "bun run --filter './packages/shared' --filter './packages/persistence' --filter './packages/core' --filter './packages/nest' build",
+    "build": "bun run --filter './packages/shared' --filter './packages/persistence' --filter './packages/core' --filter './packages/nest' --filter './packages/player' --filter './packages/admin' build",
     "verify:packages": "bun scripts/verify-packages.ts",
     "test": "bun test",
     "test:file": "bun test",
@@ -29,13 +29,17 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@angular/compiler": "^20.3.0",
+    "@angular/compiler-cli": "^20.3.0",
     "@changesets/cli": "^3.0.3",
     "@eslint/js": "^9",
     "@swc/core": "^1.16.22",
     "eslint": "^9",
     "eslint-config-prettier": "^10",
     "globals": "^17.13.0",
+    "ng-packagr": "^20.3.0",
     "prettier": "^3",
+    "tslib": "^2.9.1",
     "tsup": "^9.0.0",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8"

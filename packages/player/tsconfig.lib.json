@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "declarationMap": true,
+    "outDir": "./out-tsc/lib",
+    "tsBuildInfoFile": null,
+    "rootDir": null,
+    "lib": ["ES2022", "DOM"],
+    "paths": {
+      "@richardmcquiston01/reactive-lms-shared": ["../shared/dist/index.d.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial"
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

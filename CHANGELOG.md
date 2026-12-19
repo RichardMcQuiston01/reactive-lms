@@ -6,8 +6,18 @@
 
 ## Unreleased
 
+### Changed
+
+- Moved `player`, `admin` and `standalone-web` to Angular 20 (peer range
+  `^20.0.0`). The Angular 18 compiler needs TypeScript below 5.6, and the repo
+  uses 5.9.
+
 ### Added
 
+- Build and pack setup for the `player` and `admin` Angular libraries with
+  `ng-packagr`, in partial compilation mode, so they can be published as a
+  second `next` preview. `bun run build` and `bun run verify:packages` now cover
+  all six libraries, and the Release workflow verifies and tags all six.
 - The `Release` workflow now checks that each package is on the npm registry
   after publishing, and tags each version itself (`scripts/release-packages.ts`).
   The first run reported success but pushed no tags.

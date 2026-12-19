@@ -16,7 +16,7 @@
 
 ### FRONTEND DEMO
 
-- Angular 18+
+- Angular 20+
 - TailwindCSS
 - RxJS
 
