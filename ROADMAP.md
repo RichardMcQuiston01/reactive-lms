@@ -521,7 +521,7 @@ Recommendations are defaults, not agreements. Each blocks the milestone shown.
   - Supersedes GROK_PLAN §13 question 3 and its reference to
     `feature/lms-foundation`, a branch that does not exist in this repo.
 - **D2 — Admin UI as a reusable package** (decided 2026-10-20).
-  `@richardmcquiston01/reactive-lms-admin` is an Angular 18+ library of admin screens, usable
+  `@richardmcquiston01/reactive-lms-admin` is an Angular 20+ library of admin screens, usable
   as-is or extended inside a larger app. It is theme-free: styling uses CSS
   custom properties, and Tailwind stays in `standalone-web` only. First
   screens ship in 0.3.0; later formats extend them. Extension points:
@@ -571,8 +571,10 @@ Recommendations are defaults, not agreements. Each blocks the milestone shown.
   Confirmed 2026-11-18:
 
   - **First preview scope:** `shared`, `persistence`, `core` and `nest`. The
-    Angular packages (`player`, `admin`) wait for their own packaging work
-    (ng-packagr), so they stay `private` until then.
+    Angular packages (`player`, `admin`) waited for their own packaging work
+    (ng-packagr). That is done (2026-12-17): the repo moved to Angular 20,
+    because the Angular 18 compiler needs TypeScript below 5.6. They publish
+    as a second preview.
   - **Dist-tags:** every pre-1.0 release is published with `--tag next`, never
     as `latest`. npm gives a package's first publish the `latest` tag unless
     told otherwise, so the publish script always passes the tag. 1.0.0 is the

@@ -23,9 +23,28 @@ import os from 'node:os';
 import path from 'node:path';
 
 const REPOSITORY_ROOT = path.resolve(import.meta.dirname, '..');
-const LIBRARIES = ['shared', 'persistence', 'core', 'nest'] as const;
-/** The Postgres driver is an optional peer of persistence; a host installs it. */
-const HOST_DEPENDENCIES = ['pg'];
+const LIBRARIES = [
+  'shared',
+  'persistence',
+  'core',
+  'nest',
+  'player',
+  'admin',
+] as const;
+/**
+ * Peers a host installs itself: the Postgres driver (an optional peer of
+ * persistence) and Angular, which the player and admin libraries need. The
+ * Angular compiler is there because the libraries ship partially compiled
+ * components that a plain Node load links just in time.
+ */
+const HOST_DEPENDENCIES = [
+  'pg',
+  '@angular/core@^20',
+  '@angular/common@^20',
+  '@angular/router@^20',
+  '@angular/compiler@^20',
+  'rxjs@^7.8',
+];
 
 /**
  * Runs a command and fails with its output when it exits non-zero.

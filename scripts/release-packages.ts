@@ -14,7 +14,14 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const REPOSITORY_ROOT = path.resolve(import.meta.dirname, '..');
-const LIBRARIES = ['shared', 'persistence', 'core', 'nest'] as const;
+const LIBRARIES = [
+  'shared',
+  'persistence',
+  'core',
+  'nest',
+  'player',
+  'admin',
+] as const;
 const REGISTRY_ATTEMPTS = 12;
 const REGISTRY_WAIT_MS = 15_000;
 
