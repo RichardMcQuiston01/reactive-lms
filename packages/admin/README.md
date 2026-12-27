@@ -25,7 +25,7 @@ The menu hides links that the user cannot use. The server still checks every act
 
 ## Installation
 
-You need Angular 20 or later. The package lists Angular and RxJS as peer dependencies, so your app supplies them. It builds on the player package, which is installed with it. Only a preview exists, so ask for the `next` tag:
+You need Angular 20 (version 20.x). Newer major versions are not supported yet. The package lists Angular and RxJS as peer dependencies, so your app supplies them. It builds on the player package, which is installed with it. Only a preview exists, so ask for the `next` tag:
 
 ```bash
 npm install @richardmcquiston01/reactive-lms-admin@next

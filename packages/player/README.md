@@ -24,7 +24,7 @@ It contains:
 
 ## Installation
 
-You need Angular 20 or later. The package lists Angular and RxJS as peer dependencies, so your app supplies them. Only a preview exists, so ask for the `next` tag:
+You need Angular 20 (version 20.x). Newer major versions are not supported yet. The package lists Angular and RxJS as peer dependencies, so your app supplies them. Only a preview exists, so ask for the `next` tag:
 
 ```bash
 npm install @richardmcquiston01/reactive-lms-player@next
