@@ -45,7 +45,7 @@ import {
 import { AppComponent } from './app.component';
 
 const config: ReactiveLmsConfig = {
-  apiBaseUrl: 'http://localhost:3000/lms',
+  apiBaseUrl: '/lms',
   getAccessToken: (): string => '',
 };
 
@@ -53,6 +53,8 @@ bootstrapApplication(AppComponent, {
   providers: [provideReactiveLms(config)],
 });
 ```
+
+The API gives the player a relative content address, such as `/lms/content/...`, and the player loads it in a frame. The browser resolves that address against your app's origin. So serve your app and the API from one origin, or proxy `/lms` to the API, as shown above with `apiBaseUrl: '/lms'`. With the Angular development server, add a proxy rule for `/lms` that points at your API.
 
 Then use the component. It needs the registration and the course module to launch:
 

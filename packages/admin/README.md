@@ -51,7 +51,7 @@ import {
 import { AppComponent } from './app.component';
 
 const config: ReactiveLmsConfig = {
-  apiBaseUrl: 'http://localhost:3000/lms',
+  apiBaseUrl: '/lms',
   getAccessToken: (): string => '',
 };
 
