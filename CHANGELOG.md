@@ -11,6 +11,9 @@
 - Moved `player`, `admin` and `standalone-web` to Angular 20 (peer range
   `^20.0.0`). The Angular 18 compiler needs TypeScript below 5.6, and the repo
   uses 5.9.
+- The `Release` workflow now also starts when a release is published with a tag
+  that starts with `v`, as well as by hand. The tagged commit must be on
+  `main`. The by-hand run keeps its dry-run switch.
 
 ### Added
 
