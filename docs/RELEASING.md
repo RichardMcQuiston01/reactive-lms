@@ -4,7 +4,7 @@
 
 | [Which Packages](#which-packages) | [Add a Changeset](#add-a-changeset) | [Prerelease Mode](#prerelease-mode) | [Cut a Release](#cut-a-release) | [Check Before You Release](#check-before-you-release) |
 
-This page explains how package versions are chosen and published. It uses [Changesets](https://github.com/changesets/changesets). Nothing has been published yet. Publishing is done by the **Release** workflow.
+This page explains how package versions are chosen and published. It uses [Changesets](https://github.com/changesets/changesets). Publishing is done by the **Release** workflow.
 
 ## Which Packages
 
@@ -42,9 +42,12 @@ Before 1.0.0, run `bunx changeset pre exit`. Then the next release is a normal o
 
 1. In a pull request, run `bunx changeset version`. It uses up the changeset files, raises the versions, and writes each package's `CHANGELOG.md`.
 2. Merge that pull request into `dev`, then promote `dev` to `main`.
-3. In GitHub, open Actions, pick **Release**, and run it on `main`. Leave **Dry run** on the first time. It runs all checks and lists what would be published. Run it again with **Dry run** off to publish.
+3. Optional check: in GitHub, open Actions, pick **Release**, and run it on `main` with **Dry run** on. It runs all checks and lists what would be published, and publishes nothing.
+4. In GitHub, create a release. Choose a new tag that starts with `v`, such as `v0.4.1-next.1`, and target `main`. Publishing the release creates the tag, and the tag starts the **Release** workflow. The tag name is only a label. The versions that get published come from each package's `package.json`.
 
-The workflow publishes with `changeset publish` under the `next` tag and adds npm provenance. It then checks that each version is on the npm registry, retrying for about three minutes while the registry catches up, and fails if one is missing. Last, it pushes a tag named `<package>@<version>` for each package. Tags that exist are skipped, so running the workflow again on `main` tags a release that was published without tags. It refuses to run on any branch but `main`.
+The workflow first checks that the tagged commit is on `main`, then runs all the checks. Next it publishes with `changeset publish` under the `next` tag and adds npm provenance. Only packages whose version is not on npm yet are published. It then checks that each version is on the npm registry, retrying for about three minutes while the registry catches up, and fails if one is missing. Last, it pushes a tag named `<package>@<version>` for each package. Tags that exist are skipped. If a run fails after a tag was created, fix the cause and run **Release** again from `main` by hand with **Dry run** off. The `v` tag stays where it is, and the workflow does not delete tags.
+
+A tag run publishes for real, so create the release only after the **Version Packages** pull request is promoted to `main`. A tag on a commit that is not on `main` fails the first step and publishes nothing.
 
 npm gives a new package the `latest` tag on its first publish, even with `--tag next`. After the first release, remove it with `npm dist-tag rm <package> latest` for each package.
 
