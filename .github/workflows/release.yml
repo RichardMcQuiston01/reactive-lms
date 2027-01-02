@@ -3,13 +3,13 @@ name: Release
 # A person decides when a version goes to npm. Two ways to start it:
 # - Publish a GitHub release whose tag starts with `v` (for example
 #   `v0.4.1-next.1`). The tagged commit must already be on `main`. This
-#   publishes for real.
+#   publishes for real. A tag pushed with git, or a draft release, does not
+#   start it, so a stray `git push --tags` cannot publish.
 # - Run it by hand with "Dry run" on to check everything without publishing.
 # Either way, do it after the "Version Packages" pull request is promoted.
 on:
-  push:
-    tags:
-      - 'v*'
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       dryRun:
@@ -27,6 +27,8 @@ concurrency:
 jobs:
   publish:
     name: Publish to npm
+    # A release whose tag does not start with `v` is not a package release.
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     # Add required reviewers to this environment for a manual approval gate.
     environment: npm
@@ -58,7 +60,7 @@ jobs:
       - run: bun run verify:packages
       - name: Show what would be published
         run: bunx changeset publish-plan
-      # A tag run has no `dryRun` input, so it counts as "off" and publishes.
+      # A release run has no `dryRun` input, so it counts as "off" and publishes.
       - name: Publish
         if: ${{ !inputs.dryRun }}
         run: bunx changeset publish
